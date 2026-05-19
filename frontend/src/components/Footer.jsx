@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-10">
         <div className="col-span-2">
           <div className="flex items-center gap-2.5 mb-4">
-            <Logo size={32} />
+            <Logo size={36} />
             <span className="font-serif text-lg tracking-wide text-[#0F1115]">CircleMeet</span>
           </div>
           <p className="text-sm text-black/50 max-w-sm leading-relaxed">

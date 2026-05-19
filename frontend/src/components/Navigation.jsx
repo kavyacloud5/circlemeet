@@ -71,7 +71,7 @@ export default function Navigation({ variant = "landing", profileName }) {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between gap-6">
         <Link to="/" data-testid="logo-link" className="flex items-center gap-2.5 flex-shrink-0">
-          <Logo size={36} />
+          <Logo size={40} />
           <span className="font-serif text-xl tracking-wide text-[#0F1115]">CircleMeet</span>
         </Link>
 
