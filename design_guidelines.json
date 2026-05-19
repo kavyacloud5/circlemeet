@@ -1,0 +1,171 @@
+{
+  "project_name": "CircleMeet Premium",
+  "theme": "dark",
+  "archetype": "5 (Jewel & Luxury)",
+  "emotional_tone": "Prestige, Trust, Quiet Luxury, Editorial, Exclusive",
+  "colors": {
+    "background": "#0A0A0B",
+    "surface": "#141415",
+    "surface_hover": "#1C1C1D",
+    "primary": "#C5A059",
+    "primary_hover": "#D4AF37",
+    "primary_foreground": "#0A0A0B",
+    "border": "#27272A",
+    "border_light": "rgba(255, 255, 255, 0.1)",
+    "text_primary": "#F5F5F5",
+    "text_secondary": "#A1A1AA",
+    "success": "#4ade80",
+    "glass": "rgba(10, 10, 11, 0.6)"
+  },
+  "typography": {
+    "font_families": {
+      "headings": "Cormorant Garamond, serif",
+      "body": "Outfit, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scale": {
+      "h1": "text-5xl sm:text-6xl tracking-tighter leading-none font-light",
+      "h2": "text-3xl sm:text-4xl tracking-tight leading-tight",
+      "h3": "text-2xl sm:text-3xl tracking-tight",
+      "h4": "text-lg sm:text-xl font-medium",
+      "body": "text-base leading-relaxed text-[#A1A1AA]",
+      "label": "text-xs uppercase tracking-[0.2em] font-medium text-[#C5A059]"
+    }
+  },
+  "layout_spacing": {
+    "container": "max-w-7xl mx-auto px-6 lg:px-8",
+    "section_padding": "py-24 sm:py-32",
+    "card_padding": "p-8 sm:p-10",
+    "grid_gaps": "gap-8 sm:gap-12",
+    "border_radius": {
+      "sm": "rounded-md",
+      "md": "rounded-xl",
+      "lg": "rounded-2xl",
+      "full": "rounded-full"
+    }
+  },
+  "surfaces_and_textures": {
+    "crystal_glass": "bg-black/60 backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.12)]",
+    "milled_onyx": "bg-[#141415] border border-white/5 shadow-sm",
+    "hero_overlay": "bg-black/40",
+    "gradient_fade_up": "bg-gradient-to-t from-[#0A0A0B] via-[#0A0A0B]/80 to-transparent"
+  },
+  "pages": {
+    "landing_page": {
+      "sections": [
+        {
+          "name": "Navigation",
+          "style": "sticky top-0 z-50 crystal_glass px-6 py-4 flex justify-between items-center"
+        },
+        {
+          "name": "Hero",
+          "layout": "relative min-h-[90vh] flex items-center justify-center text-center px-4",
+          "elements": [
+            "Background image: hero_background with hero_overlay",
+            "Label: 'THE NEW STANDARD'",
+            "H1: 'Your Digital Identity, Elevated.'",
+            "Subtitle: 'The exclusive platform for executives, thought leaders, and creators to manage their presence and time.'",
+            "CTA: Primary button 'Claim Your Profile'"
+          ]
+        },
+        {
+          "name": "Social Proof Marquee",
+          "layout": "py-12 border-y border-white/5 bg-[#0A0A0B]",
+          "elements": ["Logos of prestigious organizations in muted silver (#A1A1AA) with opacity-50. Slow continuous scroll."]
+        },
+        {
+          "name": "Features Bento Grid",
+          "layout": "grid grid-cols-1 md:grid-cols-12 gap-8 container section_padding",
+          "items": [
+            "Col 8, Row 2: Premium Profile (Visual of the profile page)",
+            "Col 4, Row 1: Instant Scheduling (Calendar component snippet)",
+            "Col 4, Row 1: Custom Domains (ajay.com integration)"
+          ]
+        },
+        {
+          "name": "Footer",
+          "layout": "py-32 text-center bg-[#050505]",
+          "elements": [
+            "H2: 'Ready to elevate your brand?'",
+            "Massive primary CTA"
+          ]
+        }
+      ]
+    },
+    "profile_page": {
+      "sections": [
+        {
+          "name": "Cover & Identity",
+          "layout": "relative pt-32 pb-12 px-6 lg:px-8 max-w-5xl mx-auto",
+          "elements": [
+            "Cover Image: product_shot image acting as a sleek dark header texture",
+            "Avatar: Executive portrait (absolute positioning, overlapping cover & content)",
+            "Name: H2 'Ajay Choudhary'",
+            "Tagline: 'ADGP Gujarat Police | TEDx Speaker | Author'",
+            "Location/Status: Small label with Lucide MapPin"
+          ]
+        },
+        {
+          "name": "Content Grid (Control Room Mode)",
+          "layout": "grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-5xl mx-auto px-6 lg:px-8 pb-32",
+          "columns": {
+            "left_main": {
+              "span": "lg:col-span-8 space-y-12",
+              "content": [
+                "About: Rich text paragraph describing achievements.",
+                "Milestones: Vertical timeline of awards/talks.",
+                "Gallery: Grid of 3-4 images showing speaking engagements."
+              ]
+            },
+            "right_sidebar": {
+              "span": "lg:col-span-4 space-y-6",
+              "content": [
+                "Book Meeting Card (milled_onyx): Calendar icon, 'Schedule a call', Primary CTA button",
+                "Instant Connect Card (crystal_glass): 'WhatsApp Connect', 'Generate Meeting Link' button",
+                "Social Links Grid: 2-column grid of elegant social buttons"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "components": {
+    "button_primary": "bg-[#C5A059] hover:bg-[#D4AF37] text-[#0A0A0B] font-medium px-6 py-3 rounded-md transition-all duration-200 shadow-[0_0_15px_rgba(197,160,89,0.2)]",
+    "button_secondary": "bg-transparent border border-white/20 hover:border-[#C5A059] text-white px-6 py-3 rounded-md transition-all",
+    "card": "milled_onyx rounded-2xl p-8",
+    "inputs": "bg-[#0A0A0B] border border-white/10 rounded-md focus:border-[#C5A059] focus:ring-1 focus:ring-[#C5A059] text-white placeholder-white/30"
+  },
+  "media": {
+    "images": {
+      "hero_background": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/476b71e7-693e-487e-938a-909e11eca220/images/79d3c7471ffe52d48c46b4aa85edd078284edf149e5cf5849f02af5c3a38b73b.png",
+        "description": "Abstract luxury dark background with subtle grainy texture and warm bronze light leak",
+        "usage": "Landing page hero background"
+      },
+      "product_shot": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/476b71e7-693e-487e-938a-909e11eca220/images/dd774ae5b44160f54da7461b22f25cb89682f6997a43079b64da6d25747d2688.png",
+        "description": "Sophisticated close-up of a premium matte black metal business card",
+        "usage": "Profile page cover image or features bento grid"
+      },
+      "executive_portrait": {
+        "url": "https://images.unsplash.com/photo-1764545973653-94c40d993495?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzd8MHwxfHNlYXJjaHwzfHxleGVjdXRpdmUlMjBwb3J0cmFpdCUyMHByb2Zlc3Npb25hbCUyMGRhcmslMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3OTE5NTU4OHww&ixlib=rb-4.1.0&q=85",
+        "description": "Professional corporate portrait",
+        "usage": "Profile page avatar for Ajay Choudhary"
+      }
+    }
+  },
+  "interaction_and_motion": {
+    "hover_states": "All interactive elements MUST have a hover state that increases brightness (text-white) or lifts (-translate-y-1) for cards.",
+    "page_load": "Fade up text sequentially using framer-motion (y: 20 -> 0, opacity: 0 -> 1)",
+    "data_testid": "MANDATORY on all buttons, links, inputs. Format: data-testid='role-based-name'"
+  },
+  "instructions_to_main_agent": [
+    "Use raw HTML/Tailwind for marketing sections. Use Shadcn components for complex interactions (Forms, Modals, Calendars).",
+    "Install and use 'lucide-react' for elegant, thin-stroke icons. Set strokeWidth={1.5}.",
+    "Ensure 'Cormorant Garamond' and 'Outfit' are imported via Google Fonts in index.html.",
+    "Do not use generic gray backgrounds; always use the specified #0A0A0B and #141415 with white/5 borders to create depth.",
+    "Profile Cover image must have a gradient overlay to blend smoothly into the background color below it.",
+    "Follow the 'milled_onyx' and 'crystal_glass' utility concepts for cards and nav."
+  ]
+}
