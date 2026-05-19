@@ -53,27 +53,27 @@ export default function ProfilePage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0A0A0B] flex items-center justify-center">
-        <div className="font-serif italic text-white/40">Composing the page…</div>
+      <div className="min-h-screen bg-[#FAFAF7] flex items-center justify-center">
+        <div className="font-serif italic text-black/40">Composing the page…</div>
       </div>
     );
   }
 
   if (notFound || !profile) {
     return (
-      <div className="min-h-screen bg-[#0A0A0B] flex items-center justify-center px-6">
+      <div className="min-h-screen bg-[#FAFAF7] flex items-center justify-center px-6">
         <div className="text-center max-w-md">
-          <p className="text-xs uppercase tracking-[0.3em] text-[#C5A059] mb-6">Handle available</p>
-          <h1 className="font-serif text-5xl text-white mb-4 leading-none">
+          <p className="text-xs uppercase tracking-[0.3em] text-[#1E3A8A] mb-6">Handle available</p>
+          <h1 className="font-serif text-5xl text-[#0F1115] mb-4 leading-none">
             circlemeet.live/{slug}
             <br />
-            <em className="text-white/40">is unclaimed.</em>
+            <em className="text-black/40">is unclaimed.</em>
           </h1>
-          <p className="text-white/55 mb-8">Reserve it before someone with your name does.</p>
+          <p className="text-black/55 mb-8">Reserve it before someone with your name does.</p>
           <a
             href="/#claim"
             data-testid="claim-this-handle"
-            className="inline-block bg-[#C5A059] hover:bg-[#D4AF37] text-[#0A0A0B] font-medium px-6 py-3 rounded-md transition-all"
+            className="inline-block bg-[#1E3A8A] hover:bg-[#2A4DBC] text-white font-medium px-6 py-3 rounded-full transition-all"
           >
             Claim this handle
           </a>
@@ -83,25 +83,28 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0A0A0B] text-white">
+    <div className="min-h-screen bg-[#FAFAF7] text-[#0F1115]">
       <Navigation variant="profile" profileName={profile.name} />
 
       {/* ===== COVER / IDENTITY ===== */}
       <section className="relative pt-24">
-        <div className="relative h-[42vh] sm:h-[50vh] overflow-hidden">
-          <img
-            src={profile.cover_url}
-            alt=""
-            className="w-full h-full object-cover scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0B]/60 via-[#0A0A0B]/40 to-[#0A0A0B]" />
+        <div className="relative h-[32vh] sm:h-[40vh] overflow-hidden bg-gradient-to-br from-[#EEF2FF] via-[#FAFAF7] to-[#FFF7E6]">
+          {/* doodle scribbles in cover */}
+          <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" fill="none">
+            <path d="M-20 320 Q 200 280, 400 310 T 800 300 T 1220 330" stroke="#1E3A8A" strokeWidth="2" opacity="0.18" strokeLinecap="round" />
+            <path d="M-20 360 Q 200 330, 400 360 T 800 350 T 1220 380" stroke="#1E3A8A" strokeWidth="2" opacity="0.12" strokeLinecap="round" />
+            <circle cx="120" cy="80" r="40" stroke="#1E3A8A" strokeWidth="2" opacity="0.18" fill="none" />
+            <circle cx="980" cy="120" r="60" stroke="#1E3A8A" strokeWidth="2" opacity="0.14" fill="none" />
+            <path d="M 1050 60 L 1050 100 M 1030 80 L 1070 80" stroke="#1E3A8A" strokeWidth="3" opacity="0.4" strokeLinecap="round" />
+            <path d="M 80 200 L 80 230 M 65 215 L 95 215" stroke="#1E3A8A" strokeWidth="3" opacity="0.4" strokeLinecap="round" />
+          </svg>
           <div className="absolute inset-0 grain" />
         </div>
 
-        <div className="max-w-5xl mx-auto px-6 lg:px-8 -mt-32 relative z-10">
+        <div className="max-w-5xl mx-auto px-6 lg:px-8 -mt-24 relative z-10">
           <div className="grid sm:grid-cols-[auto_1fr_auto] gap-8 items-end">
             {/* Avatar */}
-            <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-2xl overflow-hidden border-2 border-[#C5A059]/40 gold-glow flex-shrink-0">
+            <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-2xl overflow-hidden border-4 border-white royal-glow flex-shrink-0 bg-white">
               <img
                 src={profile.avatar_url}
                 alt={profile.name}
@@ -112,23 +115,23 @@ export default function ProfilePage() {
 
             {/* Name + meta */}
             <div className="pb-2">
-              <p className="text-[10px] uppercase tracking-[0.3em] text-[#C5A059] mb-3 font-mono">
+              <p className="text-[10px] uppercase tracking-[0.3em] text-[#1E3A8A] mb-3 font-mono">
                 circlemeet.live/{profile.slug}
               </p>
               <h1
                 data-testid="profile-name"
-                className="font-serif text-5xl sm:text-6xl lg:text-7xl text-white leading-[0.95] font-light text-balance"
+                className="font-serif text-5xl sm:text-6xl lg:text-7xl text-[#0F1115] leading-[0.95] font-light text-balance"
               >
                 {profile.name}
               </h1>
               <p
                 data-testid="profile-title"
-                className="mt-4 text-white/70 text-base sm:text-lg leading-relaxed"
+                className="mt-4 text-black/70 text-base sm:text-lg leading-relaxed"
               >
                 {profile.title}
               </p>
               {profile.location && (
-                <div className="mt-3 inline-flex items-center gap-2 text-white/50 text-sm">
+                <div className="mt-3 inline-flex items-center gap-2 text-black/50 text-sm">
                   <MapPin size={14} strokeWidth={1.5} />
                   {profile.location}
                 </div>
@@ -138,10 +141,11 @@ export default function ProfilePage() {
             <button
               data-testid="edit-profile-btn"
               onClick={() => setEditOpen(true)}
-              className="hidden sm:inline-flex items-center gap-2 self-start mt-4 px-4 py-2 border border-white/15 hover:border-[#C5A059]/60 rounded-md text-sm text-white/70 hover:text-white transition-all"
+              className="hidden lg:inline-flex items-center gap-2 self-start mt-4 px-4 py-2 border border-black/15 hover:border-[#1E3A8A]/60 hover:bg-white rounded-full text-sm text-black/60 hover:text-[#0F1115] transition-all opacity-0 hover:opacity-100 focus:opacity-100 group-hover:opacity-100"
+              title="Demo edit (auth coming soon)"
             >
               <Pencil size={14} strokeWidth={1.5} />
-              Edit profile
+              Edit
             </button>
           </div>
         </div>
@@ -155,21 +159,21 @@ export default function ProfilePage() {
             {/* About */}
             <div data-testid="about-section">
               <div className="flex items-center gap-3 mb-6">
-                <div className="h-px w-10 bg-[#C5A059]" />
-                <p className="text-[10px] uppercase tracking-[0.3em] text-[#C5A059]">About</p>
+                <div className="h-px w-10 bg-[#1E3A8A]" />
+                <p className="text-[10px] uppercase tracking-[0.3em] text-[#1E3A8A]">About</p>
               </div>
-              <p className="font-serif text-2xl sm:text-3xl text-white/85 leading-snug font-light italic mb-6">
+              <p className="font-serif text-2xl sm:text-3xl text-black/85 leading-snug font-light italic mb-6">
                 "{profile.tagline}"
               </p>
-              <p className="text-white/65 leading-relaxed text-base">{profile.bio}</p>
+              <p className="text-black/65 leading-relaxed text-base">{profile.bio}</p>
             </div>
 
             {/* Achievements */}
             {profile.achievements?.length > 0 && (
               <div data-testid="achievements-section">
                 <div className="flex items-center gap-3 mb-8">
-                  <div className="h-px w-10 bg-[#C5A059]" />
-                  <p className="text-[10px] uppercase tracking-[0.3em] text-[#C5A059]">Selected accolades</p>
+                  <div className="h-px w-10 bg-[#1E3A8A]" />
+                  <p className="text-[10px] uppercase tracking-[0.3em] text-[#1E3A8A]">Selected accolades</p>
                 </div>
                 <ul className="space-y-3">
                   {profile.achievements.map((a, i) => (
@@ -177,8 +181,8 @@ export default function ProfilePage() {
                       key={i}
                       className="flex items-start gap-4 group"
                     >
-                      <Award size={16} strokeWidth={1.5} className="text-[#C5A059] mt-1 flex-shrink-0" />
-                      <span className="text-white/75 group-hover:text-white transition-colors">{a}</span>
+                      <Award size={16} strokeWidth={1.5} className="text-[#1E3A8A] mt-1 flex-shrink-0" />
+                      <span className="text-black/75 group-hover:text-[#0F1115] transition-colors">{a}</span>
                     </li>
                   ))}
                 </ul>
@@ -189,18 +193,18 @@ export default function ProfilePage() {
             {profile.milestones?.length > 0 && (
               <div data-testid="milestones-section">
                 <div className="flex items-center gap-3 mb-8">
-                  <div className="h-px w-10 bg-[#C5A059]" />
-                  <p className="text-[10px] uppercase tracking-[0.3em] text-[#C5A059]">Chapters</p>
+                  <div className="h-px w-10 bg-[#1E3A8A]" />
+                  <p className="text-[10px] uppercase tracking-[0.3em] text-[#1E3A8A]">Chapters</p>
                 </div>
-                <div className="space-y-8 relative before:absolute before:left-[5.5rem] before:top-2 before:bottom-2 before:w-px before:bg-white/10 sm:block hidden">
+                <div className="space-y-8 relative before:absolute before:left-[5.5rem] before:top-2 before:bottom-2 before:w-px before:bg-black/10 sm:block hidden">
                   {profile.milestones.map((m, i) => (
                     <div key={i} className="grid grid-cols-[5rem_auto_1fr] gap-6 items-start">
-                      <span className="font-mono text-xs text-[#C5A059] pt-1">{m.year}</span>
-                      <div className="w-3 h-3 rounded-full border-2 border-[#C5A059] bg-[#0A0A0B] mt-1.5 relative z-10" />
+                      <span className="font-mono text-xs text-[#1E3A8A] pt-1">{m.year}</span>
+                      <div className="w-3 h-3 rounded-full border-2 border-[#1E3A8A] bg-[#FAFAF7] mt-1.5 relative z-10" />
                       <div>
-                        <h4 className="font-serif text-xl text-white leading-tight">{m.title}</h4>
+                        <h4 className="font-serif text-xl text-[#0F1115] leading-tight">{m.title}</h4>
                         {m.description && (
-                          <p className="text-sm text-white/55 mt-2 leading-relaxed">{m.description}</p>
+                          <p className="text-sm text-black/55 mt-2 leading-relaxed">{m.description}</p>
                         )}
                       </div>
                     </div>
@@ -209,10 +213,10 @@ export default function ProfilePage() {
                 {/* Mobile timeline */}
                 <div className="sm:hidden space-y-6">
                   {profile.milestones.map((m, i) => (
-                    <div key={i} className="border-l border-white/10 pl-5">
-                      <span className="font-mono text-xs text-[#C5A059]">{m.year}</span>
-                      <h4 className="font-serif text-lg text-white mt-1">{m.title}</h4>
-                      {m.description && <p className="text-sm text-white/55 mt-1">{m.description}</p>}
+                    <div key={i} className="border-l border-black/10 pl-5">
+                      <span className="font-mono text-xs text-[#1E3A8A]">{m.year}</span>
+                      <h4 className="font-serif text-lg text-[#0F1115] mt-1">{m.title}</h4>
+                      {m.description && <p className="text-sm text-black/55 mt-1">{m.description}</p>}
                     </div>
                   ))}
                 </div>
@@ -223,8 +227,8 @@ export default function ProfilePage() {
             {profile.gallery?.length > 0 && (
               <div data-testid="gallery-section">
                 <div className="flex items-center gap-3 mb-8">
-                  <div className="h-px w-10 bg-[#C5A059]" />
-                  <p className="text-[10px] uppercase tracking-[0.3em] text-[#C5A059]">Moments</p>
+                  <div className="h-px w-10 bg-[#1E3A8A]" />
+                  <p className="text-[10px] uppercase tracking-[0.3em] text-[#1E3A8A]">Moments</p>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   {profile.gallery.map((src, i) => (
@@ -239,7 +243,7 @@ export default function ProfilePage() {
                         alt=""
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0B]/40 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent" />
                     </div>
                   ))}
                 </div>
@@ -255,17 +259,17 @@ export default function ProfilePage() {
             {/* Contact strip */}
             <div className="milled-onyx rounded-2xl p-6">
               <div className="flex items-center gap-3 mb-4">
-                <Sparkles size={14} strokeWidth={1.5} className="text-[#C5A059]" />
-                <p className="text-[10px] uppercase tracking-[0.3em] text-[#C5A059]">Reach out</p>
+                <Sparkles size={14} strokeWidth={1.5} className="text-[#1E3A8A]" />
+                <p className="text-[10px] uppercase tracking-[0.3em] text-[#1E3A8A]">Reach out</p>
               </div>
               <div className="space-y-2.5">
                 {profile.email && (
                   <a
                     href={`mailto:${profile.email}`}
                     data-testid="contact-email"
-                    className="flex items-center gap-3 text-sm text-white/70 hover:text-white transition-colors py-2 border-b border-white/5 last:border-0"
+                    className="flex items-center gap-3 text-sm text-black/70 hover:text-[#0F1115] transition-colors py-2 border-b border-black/5 last:border-0"
                   >
-                    <Mail size={14} strokeWidth={1.5} className="text-[#C5A059]" />
+                    <Mail size={14} strokeWidth={1.5} className="text-[#1E3A8A]" />
                     {profile.email}
                   </a>
                 )}
@@ -275,9 +279,9 @@ export default function ProfilePage() {
                     target="_blank"
                     rel="noreferrer"
                     data-testid="contact-whatsapp"
-                    className="flex items-center gap-3 text-sm text-white/70 hover:text-white transition-colors py-2"
+                    className="flex items-center gap-3 text-sm text-black/70 hover:text-[#0F1115] transition-colors py-2"
                   >
-                    <MessageCircle size={14} strokeWidth={1.5} className="text-[#C5A059]" />
+                    <MessageCircle size={14} strokeWidth={1.5} className="text-[#1E3A8A]" />
                     WhatsApp
                   </a>
                 )}
@@ -288,8 +292,8 @@ export default function ProfilePage() {
             {profile.socials?.length > 0 && (
               <div className="milled-onyx rounded-2xl p-6">
                 <div className="flex items-center gap-3 mb-5">
-                  <Link2 size={14} strokeWidth={1.5} className="text-[#C5A059]" />
-                  <p className="text-[10px] uppercase tracking-[0.3em] text-[#C5A059]">Elsewhere</p>
+                  <Link2 size={14} strokeWidth={1.5} className="text-[#1E3A8A]" />
+                  <p className="text-[10px] uppercase tracking-[0.3em] text-[#1E3A8A]">Elsewhere</p>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   {profile.socials.map((s, i) => {
@@ -301,9 +305,9 @@ export default function ProfilePage() {
                         target="_blank"
                         rel="noreferrer"
                         data-testid={`social-${s.label.toLowerCase().replace(/[^a-z]/g, "")}`}
-                        className="flex items-center gap-3 px-4 py-3 rounded-lg border border-white/5 hover:border-[#C5A059]/40 hover:bg-white/[0.02] transition-all text-sm text-white/70 hover:text-white group"
+                        className="flex items-center gap-3 px-4 py-3 rounded-lg border border-black/5 hover:border-[#1E3A8A]/40 hover:bg-black/[0.02] transition-all text-sm text-black/70 hover:text-[#0F1115] group"
                       >
-                        <Icon size={16} strokeWidth={1.5} className="text-[#C5A059]" />
+                        <Icon size={16} strokeWidth={1.5} className="text-[#1E3A8A]" />
                         {s.label}
                       </a>
                     );
@@ -316,16 +320,16 @@ export default function ProfilePage() {
       </section>
 
       {/* Watermark CTA */}
-      <section className="border-t border-white/5 py-16 px-6 lg:px-8 bg-[#050505]">
+      <section className="border-t border-black/5 py-16 px-6 lg:px-8 bg-[#EEF2FF]/40">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.3em] text-[#C5A059] mb-2">Powered by</p>
-            <p className="font-serif text-2xl text-white">CircleMeet · the personal identity platform</p>
+            <p className="text-[10px] uppercase tracking-[0.3em] text-[#1E3A8A] mb-2">Powered by</p>
+            <p className="font-serif text-2xl text-[#0F1115]">CircleMeet · the personal identity platform</p>
           </div>
           <a
             href="/#claim"
             data-testid="footer-cta-claim"
-            className="bg-[#C5A059] hover:bg-[#D4AF37] text-[#0A0A0B] font-medium px-6 py-3 rounded-md transition-all"
+            className="bg-[#1E3A8A] hover:bg-[#2A4DBC] text-white font-medium px-6 py-3 rounded-full transition-all"
           >
             Claim your own
           </a>

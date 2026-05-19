@@ -20,9 +20,9 @@ function App() {
         theme="dark"
         toastOptions={{
           style: {
-            background: "#141415",
+            background: "#FFFFFF",
             border: "1px solid rgba(255,255,255,0.08)",
-            color: "#F5F5F5",
+            color: "#0F1115",
             fontFamily: "Outfit, sans-serif",
           },
         }}

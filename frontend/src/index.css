@@ -7,8 +7,8 @@ body {
     font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: #0A0A0B;
-    color: #F5F5F5;
+    background-color: #FAFAF7;
+    color: #0F1115;
 }
 
 html {
@@ -16,8 +16,8 @@ html {
 }
 
 ::selection {
-    background-color: #C5A059;
-    color: #0A0A0B;
+    background-color: #1E3A8A;
+    color: #FAFAF7;
 }
 
 /* Custom scrollbar */
@@ -26,42 +26,37 @@ html {
     height: 8px;
 }
 ::-webkit-scrollbar-track {
-    background: #0A0A0B;
+    background: #F2F0EA;
 }
 ::-webkit-scrollbar-thumb {
-    background: #27272A;
+    background: rgba(30, 58, 138, 0.35);
     border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: #C5A059;
+    background: #1E3A8A;
 }
 
 @layer base {
     :root {
-        --background: 240 6% 4%;
-        --foreground: 0 0% 96%;
-        --card: 240 3% 8%;
-        --card-foreground: 0 0% 96%;
-        --popover: 240 3% 8%;
-        --popover-foreground: 0 0% 96%;
-        --primary: 40 45% 56%;
-        --primary-foreground: 240 6% 4%;
-        --secondary: 240 4% 11%;
-        --secondary-foreground: 0 0% 96%;
-        --muted: 240 4% 11%;
-        --muted-foreground: 240 5% 65%;
-        --accent: 240 4% 11%;
-        --accent-foreground: 0 0% 96%;
-        --destructive: 0 62% 50%;
-        --destructive-foreground: 0 0% 98%;
-        --border: 240 5% 15%;
-        --input: 240 5% 15%;
-        --ring: 40 45% 56%;
-        --chart-1: 40 45% 56%;
-        --chart-2: 160 60% 45%;
-        --chart-3: 30 80% 55%;
-        --chart-4: 280 65% 60%;
-        --chart-5: 340 75% 55%;
+        --background: 48 22% 97%;
+        --foreground: 222 9% 8%;
+        --card: 0 0% 100%;
+        --card-foreground: 222 9% 8%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 222 9% 8%;
+        --primary: 222 65% 33%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 48 22% 95%;
+        --secondary-foreground: 222 9% 8%;
+        --muted: 48 14% 92%;
+        --muted-foreground: 222 9% 35%;
+        --accent: 222 65% 33%;
+        --accent-foreground: 0 0% 100%;
+        --destructive: 0 70% 50%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 0 0% 0% / 0.08;
+        --input: 0 0% 0% / 0.1;
+        --ring: 222 65% 33%;
         --radius: 0.5rem;
     }
 }
@@ -86,21 +81,35 @@ html {
         font-family: 'JetBrains Mono', monospace;
     }
 
+    /* light glass for nav / cards */
     .crystal-glass {
-        background: rgba(10, 10, 11, 0.6);
-        backdrop-filter: blur(24px);
-        -webkit-backdrop-filter: blur(24px);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px) saturate(140%);
+        -webkit-backdrop-filter: blur(20px) saturate(140%);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        box-shadow: 0 4px 28px rgba(30, 58, 138, 0.05);
     }
 
     .milled-onyx {
-        background: #141415;
-        border: 1px solid rgba(255, 255, 255, 0.06);
+        background: #FFFFFF;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        box-shadow: 0 2px 14px rgba(15, 17, 21, 0.04);
+    }
+
+    .royal-glow {
+        box-shadow: 0 8px 28px rgba(30, 58, 138, 0.25);
     }
 
     .gold-glow {
-        box-shadow: 0 0 24px rgba(197, 160, 89, 0.18);
+        box-shadow: 0 8px 28px rgba(30, 58, 138, 0.22);
+    }
+
+    .paper {
+        background-color: #FAFAF7;
+        background-image:
+            radial-gradient(rgba(15, 17, 21, 0.05) 1px, transparent 1px);
+        background-size: 28px 28px;
+        background-position: 0 0;
     }
 
     .text-balance {
@@ -112,55 +121,53 @@ html {
         position: absolute;
         inset: 0;
         pointer-events: none;
-        opacity: 0.06;
+        opacity: 0.04;
         background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-        mix-blend-mode: overlay;
+        mix-blend-mode: multiply;
     }
 
     .marquee {
         animation: marquee 40s linear infinite;
     }
     @keyframes marquee {
-        from {
-            transform: translateX(0);
-        }
-        to {
-            transform: translateX(-50%);
-        }
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
     }
 
     .fade-up {
         animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     @keyframes fadeUp {
-        from {
-            opacity: 0;
-            transform: translateY(24px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        from { opacity: 0; transform: translateY(24px); }
+        to { opacity: 1; transform: translateY(0); }
     }
 
-    .shimmer {
-        background: linear-gradient(
-            90deg,
-            transparent 0%,
-            rgba(197, 160, 89, 0.18) 50%,
-            transparent 100%
-        );
-        background-size: 200% 100%;
-        animation: shimmer 3s linear infinite;
+    .float-slow {
+        animation: floatSlow 8s ease-in-out infinite;
     }
-    @keyframes shimmer {
-        from {
-            background-position: 200% 0;
-        }
-        to {
-            background-position: -200% 0;
-        }
+    @keyframes floatSlow {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-16px) rotate(2deg); }
     }
+
+    .float-slower {
+        animation: floatSlow 11s ease-in-out infinite reverse;
+    }
+
+    /* SVG doodle draw-on animation */
+    @keyframes draw {
+        from { stroke-dashoffset: 1000; }
+        to { stroke-dashoffset: 0; }
+    }
+    .doodle-stroke {
+        stroke-dasharray: 1000;
+        stroke-dashoffset: 1000;
+        animation: draw 2.5s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    }
+    .doodle-stroke-2 { animation-delay: 0.4s; }
+    .doodle-stroke-3 { animation-delay: 0.8s; }
+    .doodle-stroke-4 { animation-delay: 1.2s; }
+    .doodle-stroke-5 { animation-delay: 1.6s; }
 }
 
 @layer base {
