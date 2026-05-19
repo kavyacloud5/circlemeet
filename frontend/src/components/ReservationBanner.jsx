@@ -216,7 +216,7 @@ export default function ReservationBanner({ slug }) {
         </form>
 
         <p className="text-xs text-black/40 mt-5 text-center">
-          We won't email you anything else — just a single reminder before the hold expires.
+          A handle held without signup is released after 24 hours. No spam, ever.
         </p>
       </div>
     </div>

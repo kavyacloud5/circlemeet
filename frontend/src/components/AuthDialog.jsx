@@ -104,7 +104,7 @@ export default function AuthDialog({ open, onOpenChange, initialMode = "signup",
                 data-testid="auth-name"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                placeholder="Ajay Choudhary"
+                placeholder="Rachel Lin"
                 className="auth-input"
               />
             </Field>
