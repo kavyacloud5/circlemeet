@@ -137,8 +137,8 @@ class User(BaseModel):
 
 class RegisterPayload(BaseModel):
     email: EmailStr
-    password: str
-    name: str
+    password: str = Field(min_length=6, max_length=128)
+    name: str = Field(min_length=1, max_length=80)
     slug: str
 
 
@@ -222,8 +222,9 @@ def normalize_slug(s: str) -> str:
 @api_router.post("/auth/register", response_model=AuthResponse)
 async def register(payload: RegisterPayload):
     email = payload.email.lower().strip()
-    slug = normalize_slug(payload.slug)
-    if not SLUG_RE.match(slug) or slug in RESERVED_SLUGS:
+    raw_slug = (payload.slug or "").strip()
+    slug = normalize_slug(raw_slug)
+    if raw_slug.lower() != slug or not SLUG_RE.match(slug) or slug in RESERVED_SLUGS:
         raise HTTPException(status_code=400, detail="Invalid handle. Use 3-31 chars: lowercase letters, numbers, hyphens.")
 
     if await db.users.find_one({"email": email}, {"_id": 0}):
