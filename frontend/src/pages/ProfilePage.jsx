@@ -19,7 +19,8 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import InstantMeetingCard from "@/components/InstantMeetingCard";
 import ScheduleMeetingCard from "@/components/ScheduleMeetingCard";
-import EditProfileDialog from "@/components/EditProfileDialog";
+import { useAuth } from "@/contexts/AuthContext";
+import { useAuthDialog } from "@/contexts/AuthDialogContext";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
@@ -29,10 +30,14 @@ const SOCIAL_ICONS = {
 
 export default function ProfilePage() {
   const { slug } = useParams();
+  const { user } = useAuth();
+  const { openAuth } = useAuthDialog();
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [editOpen, setEditOpen] = useState(false);
   const [notFound, setNotFound] = useState(false);
+
+  const isOwner = !!user && !!profile && user.slug === profile.slug;
+  const accent = profile?.accent_color || "#1E3A8A";
 
   const load = async () => {
     try {
@@ -70,13 +75,13 @@ export default function ProfilePage() {
             <em className="text-black/40">is unclaimed.</em>
           </h1>
           <p className="text-black/55 mb-8">Reserve it before someone with your name does.</p>
-          <a
-            href="/#claim"
+          <button
+            onClick={() => openAuth({ mode: "signup", slug })}
             data-testid="claim-this-handle"
             className="inline-block bg-[#1E3A8A] hover:bg-[#2A4DBC] text-white font-medium px-6 py-3 rounded-full transition-all"
           >
             Claim this handle
-          </a>
+          </button>
         </div>
       </div>
     );
@@ -88,34 +93,46 @@ export default function ProfilePage() {
 
       {/* ===== COVER / IDENTITY ===== */}
       <section className="relative pt-24">
-        <div className="relative h-[32vh] sm:h-[40vh] overflow-hidden bg-gradient-to-br from-[#EEF2FF] via-[#FAFAF7] to-[#FFF7E6]">
-          {/* doodle scribbles in cover */}
+        <div
+          className="relative h-[32vh] sm:h-[40vh] overflow-hidden"
+          style={{ background: `linear-gradient(135deg, ${accent}1F 0%, #FAFAF7 50%, #FFF7E6 100%)` }}
+        >
           <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" fill="none">
-            <path d="M-20 320 Q 200 280, 400 310 T 800 300 T 1220 330" stroke="#1E3A8A" strokeWidth="2" opacity="0.18" strokeLinecap="round" />
-            <path d="M-20 360 Q 200 330, 400 360 T 800 350 T 1220 380" stroke="#1E3A8A" strokeWidth="2" opacity="0.12" strokeLinecap="round" />
-            <circle cx="120" cy="80" r="40" stroke="#1E3A8A" strokeWidth="2" opacity="0.18" fill="none" />
-            <circle cx="980" cy="120" r="60" stroke="#1E3A8A" strokeWidth="2" opacity="0.14" fill="none" />
-            <path d="M 1050 60 L 1050 100 M 1030 80 L 1070 80" stroke="#1E3A8A" strokeWidth="3" opacity="0.4" strokeLinecap="round" />
-            <path d="M 80 200 L 80 230 M 65 215 L 95 215" stroke="#1E3A8A" strokeWidth="3" opacity="0.4" strokeLinecap="round" />
+            <path d="M-20 320 Q 200 280, 400 310 T 800 300 T 1220 330" stroke={accent} strokeWidth="2" opacity="0.18" strokeLinecap="round" />
+            <path d="M-20 360 Q 200 330, 400 360 T 800 350 T 1220 380" stroke={accent} strokeWidth="2" opacity="0.12" strokeLinecap="round" />
+            <circle cx="120" cy="80" r="40" stroke={accent} strokeWidth="2" opacity="0.18" fill="none" />
+            <circle cx="980" cy="120" r="60" stroke={accent} strokeWidth="2" opacity="0.14" fill="none" />
+            <path d="M 1050 60 L 1050 100 M 1030 80 L 1070 80" stroke={accent} strokeWidth="3" opacity="0.4" strokeLinecap="round" />
+            <path d="M 80 200 L 80 230 M 65 215 L 95 215" stroke={accent} strokeWidth="3" opacity="0.4" strokeLinecap="round" />
           </svg>
           <div className="absolute inset-0 grain" />
         </div>
 
         <div className="max-w-5xl mx-auto px-6 lg:px-8 -mt-24 relative z-10">
           <div className="grid sm:grid-cols-[auto_1fr_auto] gap-8 items-end">
-            {/* Avatar */}
-            <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-2xl overflow-hidden border-4 border-white royal-glow flex-shrink-0 bg-white">
-              <img
-                src={profile.avatar_url}
-                alt={profile.name}
-                data-testid="profile-avatar"
-                className="w-full h-full object-cover"
-              />
+            <div
+              className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-2xl overflow-hidden border-4 border-white flex-shrink-0 bg-white"
+              style={{ boxShadow: `0 8px 28px ${accent}40` }}
+            >
+              {profile.avatar_url ? (
+                <img
+                  src={profile.avatar_url}
+                  alt={profile.name}
+                  data-testid="profile-avatar"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center font-serif text-7xl" style={{ background: `${accent}15`, color: accent }}>
+                  {profile.name?.[0]?.toUpperCase() || "·"}
+                </div>
+              )}
             </div>
 
-            {/* Name + meta */}
             <div className="pb-2">
-              <p className="text-[10px] uppercase tracking-[0.3em] text-[#1E3A8A] mb-3 font-mono">
+              <p
+                className="text-[10px] uppercase tracking-[0.3em] mb-3 font-mono"
+                style={{ color: accent }}
+              >
                 circlemeet.live/{profile.slug}
               </p>
               <h1
@@ -124,12 +141,11 @@ export default function ProfilePage() {
               >
                 {profile.name}
               </h1>
-              <p
-                data-testid="profile-title"
-                className="mt-4 text-black/70 text-base sm:text-lg leading-relaxed"
-              >
-                {profile.title}
-              </p>
+              {profile.title && (
+                <p data-testid="profile-title" className="mt-4 text-black/70 text-base sm:text-lg leading-relaxed">
+                  {profile.title}
+                </p>
+              )}
               {profile.location && (
                 <div className="mt-3 inline-flex items-center gap-2 text-black/50 text-sm">
                   <MapPin size={14} strokeWidth={1.5} />
@@ -138,15 +154,17 @@ export default function ProfilePage() {
               )}
             </div>
 
-            <button
-              data-testid="edit-profile-btn"
-              onClick={() => setEditOpen(true)}
-              className="hidden lg:inline-flex items-center gap-2 self-start mt-4 px-4 py-2 border border-black/15 hover:border-[#1E3A8A]/60 hover:bg-white rounded-full text-sm text-black/60 hover:text-[#0F1115] transition-all opacity-0 hover:opacity-100 focus:opacity-100 group-hover:opacity-100"
-              title="Demo edit (auth coming soon)"
-            >
-              <Pencil size={14} strokeWidth={1.5} />
-              Edit
-            </button>
+            {isOwner && (
+              <button
+                data-testid="edit-profile-btn"
+                onClick={() => window.location.href = "/dashboard"}
+                className="inline-flex items-center gap-2 self-start mt-4 px-4 py-2 border hover:bg-white rounded-full text-sm text-black/70 hover:text-[#0F1115] transition-all bg-white/50"
+                style={{ borderColor: `${accent}40` }}
+              >
+                <Pencil size={14} strokeWidth={1.5} />
+                Edit in Dashboard
+              </button>
+            )}
           </div>
         </div>
       </section>
@@ -337,16 +355,6 @@ export default function ProfilePage() {
       </section>
 
       <Footer />
-
-      <EditProfileDialog
-        open={editOpen}
-        onOpenChange={setEditOpen}
-        profile={profile}
-        onSaved={(p) => {
-          setProfile(p);
-          setEditOpen(false);
-        }}
-      />
     </div>
   );
 }

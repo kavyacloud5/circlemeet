@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
 import {
   ArrowRight,
   Check,
@@ -12,14 +13,16 @@ import {
   MessageCircle,
   Quote,
   ArrowUpRight,
+  X,
 } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import HeroDoodle from "@/components/HeroDoodle";
-import axios from "axios";
 import { toast } from "sonner";
+import { useAuthDialog } from "@/contexts/AuthDialogContext";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+const normalize = (s) => (s || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 31);
 
 const FOUNDER_LOGOS = [
   "Forbes", "Vogue", "TEDx", "Saatchi Gallery", "Outlook",
@@ -113,8 +116,43 @@ const VOICES = [
 
 export default function LandingPage() {
   const navigate = useNavigate();
+  const { openAuth } = useAuthDialog();
   const [waitForm, setWaitForm] = useState({ name: "", email: "", role: "" });
   const [submitting, setSubmitting] = useState(false);
+
+  // Hero handle reservation
+  const [handle, setHandle] = useState("");
+  const [check, setCheck] = useState({ slug: "", available: null, reason: "" });
+
+  useEffect(() => {
+    const s = normalize(handle);
+    if (s.length < 3) {
+      setCheck({ slug: s, available: null, reason: "" });
+      return;
+    }
+    const t = setTimeout(async () => {
+      try {
+        const res = await axios.get(`${API}/profiles/check`, { params: { slug: s } });
+        setCheck(res.data);
+      } catch (_e) {
+        /* ignore */
+      }
+    }, 240);
+    return () => clearTimeout(t);
+  }, [handle]);
+
+  const onReserve = () => {
+    const s = normalize(handle);
+    if (!s || s.length < 3) {
+      toast.error("Pick a handle of at least 3 characters.");
+      return;
+    }
+    if (check.available === false && check.reason === "taken") {
+      navigate(`/p/${s}`);
+      return;
+    }
+    openAuth({ mode: "signup", slug: s });
+  };
 
   const submitWaitlist = async (e) => {
     e.preventDefault();
@@ -170,23 +208,83 @@ export default function LandingPage() {
               CircleMeet is the personal communication identity platform for the world's executives, thought leaders, and quiet builders. A page that is unmistakably yours — and a meeting link that is theirs only when you allow it.
             </p>
 
-            <div className="mt-10 flex flex-col sm:flex-row gap-3">
-              <button
-                data-testid="hero-cta-claim"
-                onClick={() => document.getElementById("claim")?.scrollIntoView({ behavior: "smooth" })}
-                className="bg-[#1E3A8A] hover:bg-[#2A4DBC] text-white font-medium px-7 py-4 rounded-full transition-all hover:royal-glow group inline-flex items-center justify-center gap-2"
+            <div className="mt-10">
+              {/* Handle Reservation Funnel */}
+              <div
+                data-testid="hero-handle-funnel"
+                className={`bg-white border-2 rounded-2xl p-3 transition-all shadow-sm ${
+                  check.available === true ? "border-green-500/40 shadow-green-100" :
+                  check.available === false ? "border-[#1E3A8A]/30" :
+                  "border-black/8"
+                }`}
               >
-                Claim your handle
-                <ArrowRight size={18} strokeWidth={1.5} className="group-hover:translate-x-1 transition-transform" />
-              </button>
-              <button
-                data-testid="hero-cta-view"
-                onClick={() => navigate("/p/ajay")}
-                className="border border-black/15 hover:border-[#1E3A8A]/60 text-[#0F1115] px-7 py-4 rounded-full transition-all inline-flex items-center justify-center gap-2 bg-white/40"
-              >
-                See a live profile
-                <ArrowUpRight size={18} strokeWidth={1.5} />
-              </button>
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-sm text-black/40 pl-3 pr-1 whitespace-nowrap hidden sm:inline">circlemeet.live/</span>
+                  <input
+                    data-testid="hero-handle-input"
+                    type="text"
+                    value={handle}
+                    onChange={(e) => setHandle(normalize(e.target.value))}
+                    placeholder="yourname"
+                    onKeyDown={(e) => e.key === "Enter" && onReserve()}
+                    className="bg-transparent border-0 outline-none flex-1 text-base sm:text-lg font-mono text-[#0F1115] placeholder:text-black/30 px-2 py-3"
+                  />
+                  <button
+                    data-testid="hero-reserve-btn"
+                    onClick={onReserve}
+                    className={`px-5 py-3 rounded-full font-medium text-sm transition-all whitespace-nowrap inline-flex items-center gap-2 ${
+                      check.available === false && check.reason === "taken"
+                        ? "bg-white border border-[#1E3A8A]/40 text-[#1E3A8A] hover:bg-[#1E3A8A]/5"
+                        : "bg-[#1E3A8A] hover:bg-[#2A4DBC] text-white"
+                    }`}
+                  >
+                    {check.available === false && check.reason === "taken"
+                      ? "Visit profile"
+                      : check.available === true
+                      ? "Reserve now"
+                      : "Check"}
+                    <ArrowRight size={15} strokeWidth={1.75} />
+                  </button>
+                </div>
+                {handle.length >= 3 && (
+                  <div
+                    data-testid="handle-status"
+                    className={`flex items-center gap-2 text-xs px-3 pb-1 pt-2 ${
+                      check.available === true ? "text-green-700" :
+                      check.available === false && check.reason === "taken" ? "text-[#1E3A8A]" :
+                      "text-red-600"
+                    }`}
+                  >
+                    {check.available === true && (
+                      <>
+                        <Sparkles size={12} strokeWidth={1.75} />
+                        <span><span className="font-mono">circlemeet.live/{check.slug}</span> is yours. Reserve before someone else does.</span>
+                      </>
+                    )}
+                    {check.available === false && check.reason === "taken" && (
+                      <>
+                        <Check size={12} strokeWidth={2} />
+                        <span><span className="font-mono">circlemeet.live/{check.slug}</span> is taken — visit the profile.</span>
+                      </>
+                    )}
+                    {check.available === false && check.reason !== "taken" && (
+                      <>
+                        <X size={12} strokeWidth={2} />
+                        <span>Not a valid handle — use 3-31 lowercase letters / numbers / hyphens.</span>
+                      </>
+                    )}
+                  </div>
+                )}
+              </div>
+              <div className="mt-4 flex items-center gap-3">
+                <button
+                  data-testid="hero-cta-view"
+                  onClick={() => navigate("/p/ajay")}
+                  className="text-sm text-black/60 hover:text-[#0F1115] transition-colors inline-flex items-center gap-1.5"
+                >
+                  Or see a live profile <ArrowUpRight size={14} strokeWidth={1.5} />
+                </button>
+              </div>
             </div>
 
             <div className="mt-12 flex items-center gap-6 text-xs text-black/40">
@@ -391,7 +489,7 @@ export default function LandingPage() {
                 </ul>
                 <button
                   data-testid={`pricing-cta-${t.name.toLowerCase()}`}
-                  onClick={() => document.getElementById("claim")?.scrollIntoView({ behavior: "smooth" })}
+                  onClick={() => openAuth({ mode: "signup" })}
                   className={`w-full py-3.5 rounded-full font-medium transition-all ${
                     t.featured
                       ? "bg-[#1E3A8A] hover:bg-[#2A4DBC] text-white"
