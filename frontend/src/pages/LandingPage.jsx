@@ -279,7 +279,7 @@ export default function LandingPage() {
               <div className="mt-4 flex items-center gap-3">
                 <button
                   data-testid="hero-cta-view"
-                  onClick={() => navigate("/p/ajay")}
+                  onClick={() => navigate("/p/rachel")}
                   className="text-sm text-black/60 hover:text-[#0F1115] transition-colors inline-flex items-center gap-1.5"
                 >
                   Or see a live profile <ArrowUpRight size={14} strokeWidth={1.5} />

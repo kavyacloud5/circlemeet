@@ -19,6 +19,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import InstantMeetingCard from "@/components/InstantMeetingCard";
 import ScheduleMeetingCard from "@/components/ScheduleMeetingCard";
+import ReservationBanner from "@/components/ReservationBanner";
 import { useAuth } from "@/contexts/AuthContext";
 import { useAuthDialog } from "@/contexts/AuthDialogContext";
 
@@ -66,23 +67,12 @@ export default function ProfilePage() {
 
   if (notFound || !profile) {
     return (
-      <div className="min-h-screen bg-[#FAFAF7] flex items-center justify-center px-6">
-        <div className="text-center max-w-md">
-          <p className="text-xs uppercase tracking-[0.3em] text-[#1E3A8A] mb-6">Handle available</p>
-          <h1 className="font-serif text-5xl text-[#0F1115] mb-4 leading-none">
-            circlemeet.live/{slug}
-            <br />
-            <em className="text-black/40">is unclaimed.</em>
-          </h1>
-          <p className="text-black/55 mb-8">Reserve it before someone with your name does.</p>
-          <button
-            onClick={() => openAuth({ mode: "signup", slug })}
-            data-testid="claim-this-handle"
-            className="inline-block bg-[#1E3A8A] hover:bg-[#2A4DBC] text-white font-medium px-6 py-3 rounded-full transition-all"
-          >
-            Claim this handle
-          </button>
+      <div className="min-h-screen bg-[#FAFAF7] text-[#0F1115]">
+        <Navigation variant="profile" />
+        <div className="pt-32 pb-24 px-6">
+          <ReservationBanner slug={slug} />
         </div>
+        <Footer />
       </div>
     );
   }

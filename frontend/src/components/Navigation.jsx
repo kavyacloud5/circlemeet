@@ -88,7 +88,7 @@ export default function Navigation({ variant = "landing", profileName }) {
             type="text"
             value={query}
             onChange={(e) => setQuery(normalize(e.target.value))}
-            placeholder="Search a profile — try 'ajay'"
+            placeholder="Search a profile — try 'rachel'"
             data-testid="nav-search-input"
             className="bg-transparent border-0 outline-none flex-1 text-sm text-[#0F1115] placeholder:text-black/35 font-mono"
           />
