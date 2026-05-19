@@ -5,6 +5,7 @@ import axios from "axios";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
 import { useAuthDialog } from "@/contexts/AuthDialogContext";
+import Logo from "@/components/Logo";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 const normalize = (s) => (s || "").toLowerCase().replace(/[^a-z0-9-]/g, "");
@@ -70,10 +71,7 @@ export default function Navigation({ variant = "landing", profileName }) {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between gap-6">
         <Link to="/" data-testid="logo-link" className="flex items-center gap-2.5 flex-shrink-0">
-          <div className="relative w-8 h-8 rounded-full border border-[#1E3A8A]/40 flex items-center justify-center">
-            <div className="absolute inset-1 rounded-full bg-[#1E3A8A]/10" />
-            <div className="w-1.5 h-1.5 rounded-full bg-[#1E3A8A] relative" />
-          </div>
+          <Logo size={36} />
           <span className="font-serif text-xl tracking-wide text-[#0F1115]">CircleMeet</span>
         </Link>
 

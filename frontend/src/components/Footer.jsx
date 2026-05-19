@@ -1,12 +1,13 @@
+import Logo from "@/components/Logo";
+
+
 export default function Footer() {
   return (
     <footer className="border-t border-black/5 bg-[#F2F0EA] py-16 px-6 lg:px-8">
       <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-10">
         <div className="col-span-2">
           <div className="flex items-center gap-2.5 mb-4">
-            <div className="relative w-7 h-7 rounded-full border border-[#1E3A8A]/40 flex items-center justify-center">
-              <div className="w-1.5 h-1.5 rounded-full bg-[#1E3A8A]" />
-            </div>
+            <Logo size={32} />
             <span className="font-serif text-lg tracking-wide text-[#0F1115]">CircleMeet</span>
           </div>
           <p className="text-sm text-black/50 max-w-sm leading-relaxed">

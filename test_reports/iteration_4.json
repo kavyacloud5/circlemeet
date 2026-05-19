@@ -1,0 +1,37 @@
+{
+  "summary": "Iteration 4 — Resend email integration (LOG-ONLY mode) and CIRCLE brand mark validation. Backend: 30/30 pytest passed (27 fast + 3 slow scheduler tests, ~3.5min total). New tests cover: POST /api/handles/reserve stamps confirmation_sent_at within 10s, email_service.send_email returns None and logs '[email:LOG-ONLY]' when key empty (no crash), reminder scheduler stamps reminder_sent_at within 80s for reservations inside the 60-min lead window, scheduler skips reservations with reminder_sent_at already set, scheduler skips reservations expiring beyond the lead window (5h test). Verified backend.err.log shows '[email:LOG-ONLY]' lines for confirmation and reminder emails AND 'Reservation reminder sent for slug=...' confirmation. Frontend: After supervisorctl restart frontend (CRA dev server was serving cached pre-edit index.html — title was still 'Emergent | Fullstack App'), title now reads 'CircleMeet · The personal identity platform' on /, /p/rachel, and /dashboard. Two CIRCLE logo images (nav + footer) render on every page (LOGO_URL u1wbg1mt_circle-logo). Favicon link points to the circle-logo URL. Reservation flow on /p/uitest-xxx renders 'Hold for 24 hours' button → produces 23:59:57 countdown → backend GET /api/handles/reservation confirms reserved=true. All previously-passing regression tests still pass.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "AuthDialog (Sign up)", "issues": ["Carry-over from iteration_3: Full Name placeholder still shows 'Ajay Choudhary' (cosmetic only, not retested this round)."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_circlemeet.py",
+    "/app/backend/tests/test_email_and_reminder.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "INFRA-NOTE: When main agent edits public/index.html on a CRA dev server, hot-reload does NOT pick it up — must `sudo supervisorctl restart frontend`. I have already restarted the frontend, so the title/favicon are now live. Mention this in future iterations if public/* files are touched.",
+    "MOCKED: RESEND_API_KEY is intentionally empty — all emails (confirmation + reminder) are logged to backend.err.log via '[email:LOG-ONLY]' and dispatch returns None. To go live, populate RESEND_API_KEY and verify SENDER_EMAIL is a verified Resend domain."
+  ],
+  "critical_code_review_comments": [
+    "server.py _send_confirmation updates confirmation_sent_at using {slug, email} — if a user re-reserves the same slug with a different (valid) email after their first one expires, the old confirmation's mongo update could match the wrong reservation. Low risk but worth tightening to use anon_id or a unique reservation id.",
+    "_reminder_loop catches Exception broadly and continues — good. But there is no jitter/spread; with multiple replicas this would double-send. Single-replica is fine, document the constraint.",
+    "email_service.send_email correctly uses asyncio.to_thread so the Resend SDK doesn't block the loop — good.",
+    "reservation_reminder_html renders 'about {minutes_left} minutes' but for very-soon expiries (e.g., 1 minute) reads poorly; consider 'in under a minute' phrasing.",
+    "PUBLIC_APP_URL is read inside _public_url() each call — fine, but consider caching."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_email_and_reminder.py (NEW — 5 tests for email LOG-ONLY mode + scheduler behaviour)"
+  ],
+  "success_rate": {"backend": "100% (30/30)", "frontend": "100%"},
+  "test_credentials": "demo@circlemeet.live / Demo@1234 (slug=rachel) — verified.",
+  "seed_data_creation": "Tests insert/delete handle_reservations docs directly via Motor with random 'tem-*' slugs and clean up in finally blocks. No persistent residue.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Slow scheduler tests take ~70-80s each because the loop polls every 60s. Use `_get_db()` (fresh Motor client per asyncio.run call) — caching a Motor client across asyncio.run() raises 'Event loop is closed'. The LOG-ONLY proof is in /var/log/supervisor/backend.err.log via 'email:LOG-ONLY' and 'Reservation reminder sent' lines. Frontend CRA dev server requires restart after public/index.html edits.",
+  "rca of the issue": "Frontend title appeared wrong ('Emergent | Fullstack App') even though public/index.html had the correct title. RCA: CRA dev server only inlines public/index.html at startup; subsequent edits do not hot-reload the served HTML. Resolution: `sudo supervisorctl restart frontend` — title now serves correctly. No code change required."
+}

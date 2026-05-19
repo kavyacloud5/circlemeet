@@ -5,6 +5,7 @@ from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import re
 import logging
+import asyncio
 import bcrypt
 import jwt
 from pathlib import Path
@@ -12,6 +13,12 @@ from pydantic import BaseModel, Field, ConfigDict, EmailStr
 from typing import List, Optional
 import uuid
 from datetime import datetime, timezone, timedelta
+
+from email_service import (
+    send_email,
+    reservation_confirmation_html,
+    reservation_reminder_html,
+)
 
 
 ROOT_DIR = Path(__file__).parent
@@ -439,8 +446,14 @@ async def reserve_handle(payload: ReservationCreate):
         "anon_id": payload.anon_id,
         "expires_at": expires,
         "created_at": now,
+        "confirmation_sent_at": None,
+        "reminder_sent_at": None,
     }
     await db.handle_reservations.update_one({"slug": s}, {"$set": doc}, upsert=True)
+
+    # fire-and-forget confirmation email
+    asyncio.create_task(_send_confirmation(doc["email"], s, expires))
+
     return {
         "slug": s,
         "reserved": True,
@@ -448,6 +461,21 @@ async def reserve_handle(payload: ReservationCreate):
         "expires_at": expires.isoformat(),
         "email_masked": _mask_email(payload.email),
     }
+
+
+async def _send_confirmation(email: str, slug: str, expires: datetime):
+    expires_iso = expires.strftime("%a %d %b · %H:%M")
+    sent_id = await send_email(
+        to=email,
+        subject=f"circlemeet.live/{slug} is held for you for 24 hours",
+        html=reservation_confirmation_html(slug, expires_iso),
+    )
+    await db.handle_reservations.update_one(
+        {"slug": slug, "email": email},
+        {"$set": {"confirmation_sent_at": datetime.now(timezone.utc).isoformat()}},
+    )
+    if sent_id:
+        logger.info("Confirmation email queued id=%s for slug=%s", sent_id, slug)
 
 
 @api_router.delete("/handles/reservation")
@@ -596,6 +624,50 @@ async def seed_default():
             {"slug": DEFAULT_PROFILE["slug"]},
             {"$set": {"owner_user_id": demo_user_id, "accent_color": "#1E3A8A"}}
         )
+
+    # Kick off background reminder scheduler
+    asyncio.create_task(_reminder_loop())
+
+
+async def _reminder_loop():
+    """Every 60s, scan for reservations expiring within RESERVATION_REMINDER_LEAD_MINUTES
+    that haven't yet had a reminder sent, and send one."""
+    lead_minutes = int(os.environ.get("RESERVATION_REMINDER_LEAD_MINUTES", "60"))
+    while True:
+        try:
+            now = datetime.now(timezone.utc)
+            window_end = now + timedelta(minutes=lead_minutes)
+            cursor = db.handle_reservations.find(
+                {"reminder_sent_at": None},
+                {"_id": 0},
+            )
+            async for doc in cursor:
+                exp = doc.get("expires_at")
+                if isinstance(exp, str):
+                    try:
+                        exp = datetime.fromisoformat(exp)
+                    except Exception:
+                        continue
+                if not isinstance(exp, datetime):
+                    continue
+                if exp.tzinfo is None:
+                    exp = exp.replace(tzinfo=timezone.utc)
+                if exp <= now or exp > window_end:
+                    continue
+                minutes_left = max(1, int((exp - now).total_seconds() / 60))
+                await send_email(
+                    to=doc["email"],
+                    subject=f"circlemeet.live/{doc['slug']} releases in ~{minutes_left} min",
+                    html=reservation_reminder_html(doc["slug"], minutes_left),
+                )
+                await db.handle_reservations.update_one(
+                    {"slug": doc["slug"]},
+                    {"$set": {"reminder_sent_at": now.isoformat()}},
+                )
+                logger.info("Reservation reminder sent for slug=%s", doc["slug"])
+        except Exception as exc:  # noqa: BLE001
+            logger.exception("Reminder loop error: %s", exc)
+        await asyncio.sleep(60)
 
 
 app.include_router(api_router)
